@@ -11,7 +11,8 @@ public class ProductContext
     public ProductContext(IConfiguration configuration)
     {
 
-        var client = new MongoClient(configuration["DatabaseSettings:ConnectionStaring"]);
+        //var client = new MongoClient(configuration["DatabaseSettings:ConnectionStaring"]);
+        var client = new MongoClient(configuration["DatabaseSettings:ConnectionString"]);
         var database = client.GetDatabase(configuration["DatabaseSettings:DatabaseName"]);  // If not exist it will create new one
 
         Products = database.GetCollection<Product>(configuration["DatabaseSettings:CollectionName"]); //If Table/Document not exist it will create

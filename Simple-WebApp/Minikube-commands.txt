@@ -1,0 +1,15 @@
+1. Create Multiple Cluster in Minikube
+
+minikube start -p app-api --cpus=2 --memory=2048
+minikube stop -p app-db
+
+2. List downmm all tghe profiles
+minikube profile list
+
+3. Target a specific cluster in minikube
+kubectl config use-context app-api
+kubectl get pods
+
+
+
+docker run -d --name my-postgres-e POSTGRES_USER=postgres -e POSTGRES_PASSWORD=postgres -e POSTGRES_DB=products -p 5432:5432 -v pgdata:/var/lib/postgresql  postgres:18

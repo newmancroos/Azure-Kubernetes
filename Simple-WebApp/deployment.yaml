@@ -1,0 +1,57 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: weatherappk8s-app
+  annotations:
+    kubernetes.io/change-cause: "Initial Deployment of app"
+spec:
+  replicas: 5
+  selector:
+    matchLabels:
+      app: weather-app
+  template:
+    metadata:
+      name: weather-app
+      labels:
+        env: prod
+        app: weather-app
+        app.kubernetes.io/name: weather-app
+    spec:
+      containers:
+        - name: weatherappk8s-app
+          image: newmancroos/weatherappk8s:v1
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 8080
+              name: http-web-api
+          env:
+            - name: ASPNETCORE_ENVIRONMENT
+              value: "Production"
+            - name: ASPNETCORE_URLS
+              value: "http://+:8080"
+            - name: ConnectionStrings__DefaultConnection
+              valueFrom:
+                secretKeyRef:
+                  name: app-secrets
+                  key: ConnectionStrings__DefaultConnection
+          resources:
+            requests:
+              memory: "100Mi"
+              cpu: "100m"
+            limits:
+              memory: "200Mi"
+              cpu: "200m"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: weatherappk8s-service
+spec:
+  type: LoadBalancer
+  selector:
+    app.kubernetes.io/name: weather-app
+  ports:
+    - name: weather-app-port
+      protocol: TCP
+      port: 8001
+      targetPort: 8080
