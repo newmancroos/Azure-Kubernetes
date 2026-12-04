@@ -17,6 +17,12 @@ builder.Services.AddOpenApi();
 
 var app = builder.Build();
 
+using (var scope = app.Services.CreateScope())
+{
+    var dbContext = scope.ServiceProvider.GetRequiredService<AppDbContext>();
+    dbContext.Database.Migrate();
+}
+
 // Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())
 { }
@@ -107,7 +113,7 @@ internal record WeatherForecast(DateOnly Date, int TemperatureC, string? Summary
         - docker push newmancroos/weatherappk8s:v2
         - Change the deployment yaml -- image: newmancroos/weatherappk8s:v2
         - kubectl apply -f deployment.yaml
-
+14. To see a pods log kubectl logs <pod name>
 
 Run Postgres on Docker 
 docker compose -f prodct-postgres.yaml up -d
